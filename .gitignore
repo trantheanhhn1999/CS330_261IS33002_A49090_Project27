@@ -6,7 +6,6 @@ __pycache__/
 .vscode/
 .env
 *.log
-/data/DEV/
 /data/dev/
 /data/S/
 /data/M/

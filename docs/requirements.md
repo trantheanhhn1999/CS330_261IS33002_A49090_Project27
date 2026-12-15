@@ -1,25 +1,25 @@
-# Checklist yêu cầu chính thức
+# Đối chiếu yêu cầu Project 27
 
-Căn cứ: CS330_10_Project_2026(1).docx, trang 1–3 và 30.
+Căn cứ [đề bài CS330](CS330_10_Project_2026.docx), mục A, B, C và đặc tả Project 27. Trạng thái dựa trên mã nguồn và minh chứng đã lưu. Checkpoint, watermark và phép đo luồng áp dụng cho đề yêu cầu stream; Project 27 dùng batch.
 
-- [ ] A – Pipeline có ít nhất 2 nguồn logic, dữ liệu tái tạo, đo hiệu năng
-- [ ] B.1 – Đọc lại dữ liệu từ HDFS; Raw/Clean/Serving
-- [ ] B.2 – Python, PySpark, HDFS, Git, trực quan hóa, MLlib
-- [ ] B.3 – Mô tả môi trường local và HDFS một node
-- [ ] B.4 – S/M/L, số file/partition, dung lượng
-- [ ] B.5 – Generator CLI, seed/N/start/end/output/batch-size, skew, UTC, ground truth
-- [ ] B.6 – Schema, quarantine, đối soát số lượng, test tự động
-- [ ] B.7 – Benchmark S/M/L, 3 lần/cấu hình, median, records/s, tối ưu
-- [ ] F01 – Làm sạch, kiểm tra enrollment tại thời điểm sự kiện
-- [ ] F02 – KPI student/section/week, mẫu số bài đến hạn
-- [ ] F03 – 2 tuần liên tiếp active_days <2 và on_time_rate <0.5; NA nếu không có bài đến hạn
-- [ ] F04 – LR + baseline, cuối tuần 6, chia theo student_id, không leakage
-- [ ] F05 – Dashboard, bộ lọc, KPI, ID giả, precision/recall/F1/PR-AUC
-- [ ] C.01 – Báo cáo
-- [ ] C.02 – Mã nguồn, Git
-- [ ] C.03 – Dữ liệu mẫu, manifest, script tái tạo, nhãn riêng
-- [ ] C.04 – Hướng dẫn triển khai, script, tài nguyên
-- [ ] C.05 – Dashboard, Spark UI, Explain Plan, benchmark, test, đối chứng, slide
-- [ ] C.06 – Phân công, commit thật, khai báo AI và giấy phép
-
-Tất cả chưa được kiểm chứng; chỉ đánh dấu sau khi thực hiện.
+| Mã | Nội dung | File triển khai | Minh chứng | Trạng thái |
+| --- | --- | --- | --- | --- |
+| A | Pipeline Spark/HDFS, dữ liệu tái tạo từ ít nhất hai nguồn logic, có đo hiệu năng và hồ sơ trình bày | [Generator](../generator/generate_data.py), [pipeline](../src/pipeline.py), [kiến trúc](architecture/architecture.md) | [Manifest mẫu](../data/DEV/manifest.json), [Benchmark](../results/benchmark_summary.csv), [Export L](../results/test_results/stage7_export_health.txt) | Kỹ thuật hoàn thành; báo cáo và bài trình bày theo C.01/C.05 còn thiếu |
+| B.1 | Batch → Raw → Spark → Clean/Serving → Dashboard, có đọc lại từ kho | [Ingest](../src/ingest_data.py), [F01](../src/clean_data.py), [F02](../src/analytics.py), [Export](../src/export_dashboard.py) | [Kết quả F01](../results/quality/L/data_quality_metrics.csv), [Kiểm thử HDFS và Export](../results/test_results/stage7_all_tests.txt) | Hoàn thành |
+| B.2 | Python 3, PySpark DataFrame/SQL, Hadoop HDFS, Git, Streamlit, MLlib | [requirements.txt](../requirements.txt), [F04](../src/train_model.py), [F05](../dashboard/app.py) | Commit nền `05eeeb6`, [metrics F04](../results/ml/L/model_metrics.csv), [test F05](../results/test_results/stage7_all_tests.txt) | Hoàn thành |
+| B.3 | Môi trường thực nghiệm, phạm vi local và HDFS một DataNode | [Cấu hình](../configs/config.json), [cài đặt](setup_environment.md) | [Thông số trong CSV](../results/benchmark_summary.csv), [Giai đoạn 7](stage7.md) | Hoàn thành trong phạm vi một máy |
+| B.4 | Chạy S/M/L, đo dung lượng, số file và partition thực tế | [Benchmark](../src/benchmark.py), [Generator](../generator/generate_data.py) | [CSV tổng hợp](../results/benchmark_summary.csv) có 1/5/10 triệu dòng, storage_bytes, input_files và input_partitions | Hoàn thành |
+| B.5 | CLI sinh theo lô, seed/N/lịch/batch-size, ID và lỗi có cấu hình, ground truth riêng, UTC lưu trữ/giờ Việt Nam hiển thị | [Generator](../generator/generate_data.py), [schema](../src/schemas.py), [Streamlit](../dashboard/app.py) | [Manifest](../data/DEV/manifest.json), [Ground truth mẫu](../data/DEV/ground_truth), [test Generator](../results/test_results/stage7_all_tests.txt) | Hoàn thành |
+| B.6 | Schema, kiểm tra miền/null/khóa, quarantine có lý do, cân bằng đầu vào và test | [Schema](../src/schemas.py), [F01](../src/clean_data.py), [test F01](../tests/test_clean.py) | [Chất lượng L](../results/quality/L/data_quality_metrics.csv), [đối chứng](../results/quality/L/ground_truth_comparison.csv), [27 PASS](../results/test_results/stage7_all_tests.txt) | Hoàn thành |
+| B.7 | Cùng truy vấn S/M/L, 3 lượt/cấu hình, median, throughput, storage/partition, tương đương, tách Spark startup | [Benchmark](../src/benchmark.py), [phương pháp](stage6.md) | [18 lượt](../results/benchmark.csv), [6 dòng tổng hợp](../results/benchmark_summary.csv), [Explain Plan](../results/benchmark/ALL/20261215_092621_704060/L/explain_parquet.txt) | Hoàn thành |
+| F01 | Kiểm tra khóa, enrollment tại sự kiện, điểm 0–10, thời lượng và trùng lặp | [F01](../src/clean_data.py) | [L](../results/quality/L/data_quality_metrics.csv) và [đối chứng lỗi L](../results/quality/L/ground_truth_comparison.csv) | Hoàn thành |
+| F02 | KPI sinh viên–lớp–tuần, gồm bài đến hạn và tỷ lệ đúng hạn | [F02](../src/analytics.py) | [Test F02](../tests/test_analytics.py), [kết quả đối soát Export](../results/test_results/stage7_export_health.txt) | Hoàn thành |
+| F03 | Hai tuần liên tiếp dưới 2 ngày và dưới 50% đúng hạn; NA khi không có bài | [F03](../src/alert.py) | [Test F03](../tests/test_alert.py), [Export 90.840 lượt](../results/test_results/stage7_export_health.txt) | Hoàn thành |
+| F04 | Dự báo điểm cuối kỳ dưới 4 tại cuối tuần 6, LR và baseline, chia theo student_id | [Feature](../src/feature_engineering.py), [train](../src/train_model.py), [evaluate](../src/evaluate_model.py) | [Cutoff và overlap](../results/ml/L/model_config.json), [split](../results/ml/L/split_totals.csv), [metrics](../results/ml/L/model_metrics.csv) | Hoàn thành |
+| F05 | Dashboard lớp/tuần, tỷ lệ tham gia, ID giả lập cần hỗ trợ, Precision/Recall/F1/PR-AUC | [Export](../src/export_dashboard.py), [Dashboard](../dashboard/app.py), [test giao diện](../tests/test_dashboard.py) | [Export/HTTP 200](../results/test_results/stage7_export_health.txt), [AppTest 5 trang](../results/test_results/stage7_all_tests.txt) | Hoàn thành chức năng; ảnh trình duyệt còn thiếu theo C.05 |
+| C.01 | Báo cáo PDF/DOCX với bối cảnh, KPI, kiến trúc, schema, 5V, kết quả và phân công | [Kiến trúc](architecture/architecture.md), [Data Dictionary](data_dictionary/data_dictionary.md), [nguồn](references.md) | Tài liệu kỹ thuật làm đầu vào báo cáo | Chưa hoàn thành báo cáo và phân công |
+| C.02 | Repo Git, bản ZIP hoặc commit/tag; mã nguồn, cấu hình và hướng dẫn | [README](../README.md), [.gitignore](../.gitignore) | Repo và commit nền `05eeeb6`; nội dung Giai đoạn 8 được bàn giao qua commit | Hoàn thành qua repo Git; ZIP nộp chính thức thuộc bước sau |
+| C.03 | Mẫu 1.000–10.000 dòng LMS, schema, manifest, tái tạo và nhãn riêng | [Generator](../generator/generate_data.py), [schema](data_dictionary/data_dictionary.md) | [Mẫu 10.000 dòng](../data/DEV/raw/lms/part-00000.csv), [manifest](../data/DEV/manifest.json), [ground truth](../data/DEV/ground_truth) | Hoàn thành |
+| C.04 | Cài đặt từng thành phần, kho, chạy batch, kiểm tra và demo | [Cài đặt](setup_environment.md), [scripts](../scripts), [README](../README.md) | [HTTP và Export](../results/test_results/stage7_export_health.txt), [HDFS test](../results/test_results/stage7_all_tests.txt) | Hoàn thành |
+| C.05 | KPI Dashboard, ảnh Spark UI, Explain Plan, CSV, kiểm thử, đối chứng và slide | [Dashboard](../dashboard/app.py), [Checklist](evidence_checklist.md) | [Explain Plan](../results/benchmark/ALL/20261215_092621_704060/L/explain_csv.txt), [CSV Benchmark](../results/benchmark.csv), [test](../results/test_results/stage7_all_tests.txt), [đối chứng](../results/quality/L/ground_truth_comparison.csv) | Chưa hoàn thành ảnh minh chứng và slide |
+| C.06 | Bảng nhiệm vụ, commit/phần phụ trách, khai báo AI và nguồn/giấy phép | [Khai báo AI](ai_usage.md), [nguồn và giấy phép](references.md) | Có khai báo công cụ và nguồn, lịch sử Git hiện hữu | Chưa hoàn thành phân công và đối chiếu đóng góp cá nhân |
