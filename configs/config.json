@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "start": "2026-09-07",
+  "end": "2026-11-30",
+  "end_exclusive": true,
+  "display_timezone": "Asia/Ho_Chi_Minh",
+  "storage_timezone": "UTC",
+  "hdfs_uri": "hdfs://localhost:9000",
+  "hdfs_root": "/lms_project27",
+  "batch_size": 100000,
+  "scales": {
+    "DEV": 10000,
+    "S": 1000000,
+    "M": 5000000,
+    "L": 10000000
+  },
+  "population": {
+    "students": 30000,
+    "sections": 300,
+    "enrollments": 120000,
+    "assignments_per_section": 10,
+    "dev_students": 300,
+    "dev_sections": 30,
+    "dev_enrollments": 1200
+  },
+  "error_rates": {
+    "duplicate": 0.01,
+    "invalid_duration": 0.01,
+    "late": 0.02,
+    "invalid_enrollment": 0.01
+  },
+  "late_delay_seconds": {
+    "min": 600,
+    "max": 172800
+  },
+  "alert": {
+    "active_days_lt": 2,
+    "on_time_rate_lt": 0.5,
+    "consecutive_weeks": 2
+  },
+  "ml": {
+    "cutoff_week": 6,
+    "final_score_lt": 4,
+    "train_fraction": 0.8,
+    "threshold": 0.5
+  },
+  "spark": {
+    "master": "local[4]",
+    "driver_memory": "4g",
+    "shuffle_partitions": 64
+  },
+  "benchmark": {
+    "repeats": 3
+  }
+}

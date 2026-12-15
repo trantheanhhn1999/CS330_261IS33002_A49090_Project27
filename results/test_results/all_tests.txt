@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /home/bigdata/CS330_Project27_LMS/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/bigdata/CS330_Project27_LMS
+collecting ... collected 19 items
+
+tests/test_alert.py::test_alert_rules PASSED                             [  5%]
+tests/test_analytics.py::test_weekly_kpi PASSED                          [ 10%]
+tests/test_analytics.py::test_cutoff_late PASSED                         [ 15%]
+tests/test_clean.py::test_lms_errors PASSED                              [ 21%]
+tests/test_clean.py::test_enrollment_bad_optional_timestamp PASSED       [ 26%]
+tests/test_clean.py::test_academic_validation PASSED                     [ 31%]
+tests/test_clean.py::test_csv_schema PASSED                              [ 36%]
+tests/test_generator.py::test_counts_and_manifest PASSED                 [ 42%]
+tests/test_generator.py::test_lms_issues_and_enrollment PASSED           [ 47%]
+tests/test_generator.py::test_academic_tables PASSED                     [ 52%]
+tests/test_generator.py::test_reproducibility PASSED                     [ 57%]
+tests/test_model.py::test_features_cutoff PASSED                         [ 63%]
+tests/test_model.py::test_labels PASSED                                  [ 68%]
+tests/test_model.py::test_student_split PASSED                           [ 73%]
+tests/test_model.py::test_metrics PASSED                                 [ 78%]
+tests/test_model.py::test_fit_model PASSED                               [ 84%]
+tests/test_pipeline.py::test_benchmark_formats PASSED                    [ 89%]
+tests/test_pipeline.py::test_benchmark_median PASSED                     [ 94%]
+tests/test_pipeline.py::test_hdfs_pipeline_rerun PASSED                  [100%]
+
+============================= 19 passed in 51.76s ==============================

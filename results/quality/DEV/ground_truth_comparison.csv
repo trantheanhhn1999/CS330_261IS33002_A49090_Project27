@@ -1,0 +1,5 @@
+issue_type,expected,detected,matched,false_positive,false_negative
+duplicate,100,100,100,0,0
+invalid_duration,100,100,100,0,0
+invalid_enrollment,100,100,100,0,0
+late,200,200,200,0,0

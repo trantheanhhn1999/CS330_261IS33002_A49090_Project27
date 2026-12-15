@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /home/bigdata/CS330_Project27_LMS/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/bigdata/CS330_Project27_LMS
+collecting ... collected 5 items
+
+tests/test_model.py::test_features_cutoff PASSED                         [ 20%]
+tests/test_model.py::test_labels PASSED                                  [ 40%]
+tests/test_model.py::test_student_split PASSED                           [ 60%]
+tests/test_model.py::test_metrics PASSED                                 [ 80%]
+tests/test_model.py::test_fit_model PASSED                               [100%]
+
+============================== 5 passed in 17.51s ==============================

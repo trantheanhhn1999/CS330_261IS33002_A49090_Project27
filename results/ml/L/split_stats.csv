@@ -1,0 +1,7 @@
+split,label,rows,students
+test,,605,588
+test,0.0,16709,5288
+test,1.0,6320,2710
+train,,2297,2212
+train,0.0,66688,21133
+train,1.0,25486,10832

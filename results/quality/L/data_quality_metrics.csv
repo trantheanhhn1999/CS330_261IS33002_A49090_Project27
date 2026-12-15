@@ -1,0 +1,6 @@
+table,raw,clean,invalid,duplicate,late_valid
+enrollment,120000,120000,0,0,0
+assignment,3000,3000,0,0,0
+submission,877138,877138,0,0,0
+outcome,115203,115203,0,0,0
+lms,10000000,9700000,200000,100000,200000

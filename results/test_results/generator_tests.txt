@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /home/bigdata/CS330_Project27_LMS/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/bigdata/CS330_Project27_LMS
+collecting ... collected 4 items
+
+tests/test_generator.py::test_counts_and_manifest PASSED                 [ 25%]
+tests/test_generator.py::test_lms_issues_and_enrollment PASSED           [ 50%]
+tests/test_generator.py::test_academic_tables PASSED                     [ 75%]
+tests/test_generator.py::test_reproducibility PASSED                     [100%]
+
+============================== 4 passed in 0.82s ===============================

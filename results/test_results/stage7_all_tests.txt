@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /home/bigdata/CS330_Project27_LMS/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/bigdata/CS330_Project27_LMS
+collecting ... collected 27 items
+
+tests/test_alert.py::test_alert_rules PASSED                             [  3%]
+tests/test_analytics.py::test_weekly_kpi PASSED                          [  7%]
+tests/test_analytics.py::test_cutoff_late PASSED                         [ 11%]
+tests/test_clean.py::test_lms_errors PASSED                              [ 14%]
+tests/test_clean.py::test_enrollment_bad_optional_timestamp PASSED       [ 18%]
+tests/test_clean.py::test_academic_validation PASSED                     [ 22%]
+tests/test_clean.py::test_csv_schema PASSED                              [ 25%]
+tests/test_dashboard.py::test_activity_kpis PASSED                       [ 29%]
+tests/test_dashboard.py::test_alert_kpis PASSED                          [ 33%]
+tests/test_dashboard.py::test_filter_scope PASSED                        [ 37%]
+tests/test_dashboard.py::test_missing_or_invalid_file PASSED             [ 40%]
+tests/test_dashboard.py::test_snapshot_selection PASSED                  [ 44%]
+tests/test_dashboard.py::test_app_missing_export PASSED                  [ 48%]
+tests/test_dashboard.py::test_exported_l_bundle PASSED                   [ 51%]
+tests/test_dashboard.py::test_app_five_pages_and_filters PASSED          [ 55%]
+tests/test_generator.py::test_counts_and_manifest PASSED                 [ 59%]
+tests/test_generator.py::test_lms_issues_and_enrollment PASSED           [ 62%]
+tests/test_generator.py::test_academic_tables PASSED                     [ 66%]
+tests/test_generator.py::test_reproducibility PASSED                     [ 70%]
+tests/test_model.py::test_features_cutoff PASSED                         [ 74%]
+tests/test_model.py::test_labels PASSED                                  [ 77%]
+tests/test_model.py::test_student_split PASSED                           [ 81%]
+tests/test_model.py::test_metrics PASSED                                 [ 85%]
+tests/test_model.py::test_fit_model PASSED                               [ 88%]
+tests/test_pipeline.py::test_benchmark_formats PASSED                    [ 92%]
+tests/test_pipeline.py::test_benchmark_median PASSED                     [ 96%]
+tests/test_pipeline.py::test_hdfs_pipeline_rerun PASSED                  [100%]
+
+============================= 27 passed in 32.48s ==============================

@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /home/bigdata/CS330_Project27_LMS/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/bigdata/CS330_Project27_LMS
+collecting ... collected 7 items
+
+tests/test_clean.py::test_lms_errors PASSED                              [ 14%]
+tests/test_clean.py::test_enrollment_bad_optional_timestamp PASSED       [ 28%]
+tests/test_clean.py::test_academic_validation PASSED                     [ 42%]
+tests/test_clean.py::test_csv_schema PASSED                              [ 57%]
+tests/test_analytics.py::test_weekly_kpi PASSED                          [ 71%]
+tests/test_analytics.py::test_cutoff_late PASSED                         [ 85%]
+tests/test_alert.py::test_alert_rules PASSED                             [100%]
+
+============================== 7 passed in 17.10s ==============================

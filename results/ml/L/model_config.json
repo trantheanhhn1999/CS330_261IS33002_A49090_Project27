@@ -1,0 +1,39 @@
+{
+  "scale": "L",
+  "seed": 42,
+  "cutoff_week": 6,
+  "cutoff_utc_exclusive": "2026-10-18T17:00:00+00:00",
+  "feature_columns": [
+    "total_active_days",
+    "total_events",
+    "total_duration",
+    "resource_count",
+    "assignment_due",
+    "on_time_rate",
+    "inactive_weeks",
+    "weekly_activity_trend",
+    "enrolled_weeks",
+    "no_assignment_due"
+  ],
+  "assembler_inputs": [
+    "total_active_days",
+    "total_events",
+    "total_duration",
+    "resource_count",
+    "assignment_due",
+    "rate_filled",
+    "inactive_weeks",
+    "weekly_activity_trend",
+    "enrolled_weeks",
+    "no_assignment_due"
+  ],
+  "threshold": 0.5,
+  "train_fraction_target": 0.8,
+  "max_iter": 50,
+  "reg_param": 0.01,
+  "train_test_student_overlap": 0,
+  "baseline": "Any F03 ALERT before cutoff",
+  "evaluation": "Labeled test only; retrospective simulation, not a prospective deployment.",
+  "score_note": "LR score not calibrated; baseline PR-AUC uses only 0/1 score.",
+  "imputation": "Train median"
+}

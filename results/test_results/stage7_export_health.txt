@@ -1,0 +1,14 @@
+PASS F05 Export L: hdfs://localhost:9000/lms_project27/L/serving/ → /home/bigdata/CS330_Project27_LMS/results/dashboard_data/67f521bbd1b74c4792dce938b4ed211c
+Đối soát F01/F02: 10,000,000 đầu vào, 9,700,000 hợp lệ. F03: 90,840 lượt. ML overlap: 0.
+data_quality_metrics.csv: 5 dòng, 210 bytes
+model_metrics.csv: 2 dòng, 477 bytes
+split_stats.csv: 6 dòng, 147 bytes
+split_totals.csv: 2 dòng, 82 bytes
+benchmark_summary.csv: 6 dòng, 2,358 bytes
+activity.parquet: 3913 dòng, 162,806 bytes
+alerts.parquet: 90840 dòng, 321,998 bytes
+alert_totals.parquet: 176803 dòng, 700,836 bytes
+predictions.parquet: 118105 dòng, 1,549,219 bytes
+model_config.json: 997 bytes
+ok
+Streamlit health HTTP 200
