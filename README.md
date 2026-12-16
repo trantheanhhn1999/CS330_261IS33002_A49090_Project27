@@ -1,5 +1,7 @@
 # CS330 Project 27 — Phân tích học tập trên LMS
 
+Sinh viên thực hiện duy nhất **Trần Thế Anh (MSSV A49090)**, lớp 261IS33002.
+
 Pipeline batch theo dõi mức tham gia học tập theo lớp và tuần, hỗ trợ giảng viên và cố vấn nhận diện sinh viên ít tương tác hoặc có nguy cơ không hoàn thành học phần. Dữ liệu và mã sinh viên đều giả lập. Cảnh báo và dự báo phục vụ hỗ trợ học tập. Quyết định kỷ luật và xếp loại nằm ngoài phạm vi.
 
 F01–F05 đã chạy với dữ liệu thực nghiệm mức L gồm 10 triệu dòng LMS vật lý, 30.000 sinh viên, 300 lớp, 120.000 đăng ký và 12 tuần học. Bộ Benchmark có 18 lượt đo S/M/L. Kết quả kiểm thử đã lưu có 27/27 PASS.
@@ -34,6 +36,7 @@ Ubuntu 24.04 trên WSL2, Java 11, Hadoop 3.3.6, Python 3.12.3, PySpark 3.5.8, St
 | `generator/` | CLI sinh CSV, ground truth và manifest |
 | `data/DEV/` | Bộ mẫu đi kèm, có 10.000 dòng LMS và các bảng liên quan |
 | `data/{S,M,L}/` | Dữ liệu lớn sinh tại máy chạy |
+| `docs/manifests/` | Manifest đối chứng S/M/L của lần thực nghiệm |
 | `src/` | Ingestion, F01–F04, Benchmark và Export Dashboard |
 | `dashboard/` | Streamlit F05 và hợp đồng dữ liệu xuất |
 | `scripts/`, `tests/` | Kiểm tra HDFS, script chạy batch và kiểm thử tự động |
@@ -62,18 +65,37 @@ Lệnh kiểm tra ghi/đọc lại ba dòng Parquet tại `/lms_project27/smoke/
 
 ## Tái tạo trên máy mới
 
-Các lệnh bên dưới dành cho một kho thực nghiệm mới. Trên máy đã có kết quả, dùng phần **Demo nhanh**. Generator yêu cầu thư mục đầu ra mới hoặc rỗng. File mẫu `data/DEV/` đã có trong checkout và được dùng trực tiếp. Để xác minh khả năng tái tạo của Generator, sinh một bản DEV riêng rồi so manifest.
+Các lệnh bên dưới dành cho một kho thực nghiệm mới. Generator yêu cầu thư mục đầu ra mới hoặc rỗng. Bản mẫu `data/DEV/` đã có trong checkout. Lệnh kiểm tra DEV dùng thư mục tạm mới mỗi lần chạy. Các mức S/M/L được sinh vào `data/` để pipeline và Benchmark đọc. So manifest vừa sinh với các bản đối chứng [S](docs/manifests/S.json), [M](docs/manifests/M.json) và [L](docs/manifests/L.json).
 
 ```bash
-python generator/generate_data.py --seed 42 --n 10000 --profile DEV --output /tmp/project27-dev-repro
-cmp data/DEV/manifest.json /tmp/project27-dev-repro/manifest.json
+(
+  set -e
+  shopt -s nullglob dotglob
+  for output in data/{S,M,L}; do
+    entries=("$output"/*)
+    if [[ ( -e "$output" || -L "$output" ) && ! -d "$output" ]] || (( ${#entries[@]} > 0 )); then
+      printf 'Đầu ra %s đã có sẵn. Hãy dùng bộ dữ liệu hiện có hoặc chuyển nó sang vị trí khác trước khi tái tạo.\n' "$output" >&2
+      exit 1
+    fi
+  done
 
-python generator/generate_data.py --seed 42 --n 1000000 --profile FULL --output data/S
-python generator/generate_data.py --seed 42 --n 5000000 --profile FULL --output data/M
-python generator/generate_data.py --seed 42 --n 10000000 --profile FULL --output data/L
+  dev_repro=$(mktemp -d)
+  python generator/generate_data.py --seed 42 --n 10000 --profile DEV --output "$dev_repro"
+  cmp data/DEV/manifest.json "$dev_repro/manifest.json"
+
+  python generator/generate_data.py --seed 42 --n 1000000 --profile FULL --output data/S
+  python generator/generate_data.py --seed 42 --n 5000000 --profile FULL --output data/M
+  python generator/generate_data.py --seed 42 --n 10000000 --profile FULL --output data/L
+
+  for scale in S M L; do
+    cmp "docs/manifests/$scale.json" "data/$scale/manifest.json"
+  done
+)
 ```
 
-CLI hỗ trợ `--start`, `--end`, `--batch-size` và `--config`. Cấu hình mặc định mô phỏng từ 07/09/2026 đến trước 30/11/2026 theo giờ Việt Nam. CSV timestamp lưu UTC. Mỗi manifest ghi quy mô, cấu hình, số byte và SHA-256 của từng file; Ground truth nằm riêng. Xem [Generator](generator/README.md).
+Trên máy đã có kết quả, dùng phần **Demo nhanh**. Nếu cập nhật checkout và chỉ còn CSV của lần thực nghiệm, khôi phục manifest cục bộ còn thiếu từ bản đối chứng tương ứng trước khi chạy lại pipeline. Ví dụ với mức L, chạy `cp docs/manifests/L.json data/L/manifest.json` khi `data/L/manifest.json` còn thiếu. Ingestion sẽ kiểm tra danh sách, dung lượng và SHA-256 của các CSV.
+
+CLI hỗ trợ `--start`, `--end`, `--batch-size` và `--config`. Cấu hình mặc định mô phỏng từ 07/09/2026 đến trước 30/11/2026 theo giờ Việt Nam. CSV timestamp lưu UTC. Mỗi manifest ghi quy mô, cấu hình, số byte và SHA-256 của từng file. Ground truth nằm riêng. Nếu làm theo ví dụ CLI trong tài liệu Generator, đổi `--output data/DEV` sang thư mục mới vì checkout đã có dữ liệu mẫu ở đường dẫn đó. [Tài liệu Generator](generator/README.md).
 
 ### F01–F03 và F04
 
@@ -112,6 +134,8 @@ Export cần Serving L, manifest L cục bộ và các CSV thực nghiệm. Sau 
 
 HDFS dùng gốc `hdfs://localhost:9000/lms_project27/<scale>`. Từng nhánh Raw, Clean, Quarantine, Serving, Models và Benchmark được mô tả trong [kiến trúc](docs/architecture/architecture.md). Kết quả nhỏ nằm tại `results/quality/`, `results/ml/`, `results/benchmark*.csv` và `results/test_results/`. Log chạy ở `results/logs/`, Spark Event Log ở `results/spark-events/`. Các file log thô, bản xuất Dashboard, dữ liệu lớn và `.venv` được giữ ngoài Git.
 
-## Hồ sơ kỹ thuật
+## Hồ sơ nộp bài
 
-[Đối chiếu A/B/C và F01–F05](docs/requirements.md) · [Data Dictionary](docs/data_dictionary/data_dictionary.md) · [Khai báo AI](docs/ai_usage.md) · [Nguồn tham khảo](docs/references.md).
+Bảng phân công cá nhân nằm ở mục 1.5 của báo cáo. Mục 8.3 ghi nhận các commit thực hiện và việc sử dụng AI. [Báo cáo Word](docs/report/BaoCao_IS330_Project27.docx) · [Slide PowerPoint](docs/slides/IS330%20Project%2027%20%E2%80%93%20Ph%C3%A2n%20t%C3%ADch%20h%E1%BB%8Dc%20t%E1%BA%ADp%20tr%C3%AAn%20LMS%20%28Light%20Mode%29.pptx).
+
+[Đối chiếu A/B/C và F01–F05](docs/requirements.md) · [Checklist 35 ảnh](docs/evidence_checklist.md) · [Lịch sử Git trước khi chốt hồ sơ](docs/git_history.txt) · [Data Dictionary](docs/data_dictionary/data_dictionary.md) · [Khai báo AI](docs/ai_usage.md) · [Nguồn tham khảo](docs/references.md).

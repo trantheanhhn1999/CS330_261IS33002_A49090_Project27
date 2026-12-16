@@ -6,14 +6,12 @@ __pycache__/
 .vscode/
 .env
 *.log
+*:Zone.Identifier
 
 /data/dev/
-/data/S/*
-!/data/S/manifest.json
-/data/M/*
-!/data/M/manifest.json
-/data/L/*
-!/data/L/manifest.json
+/data/S/
+/data/M/
+/data/L/
 
 /results/dashboard_data/*
 !/results/dashboard_data/.gitkeep
